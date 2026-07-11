@@ -1,0 +1,35 @@
+<Application x:Class="RestaurantPOS.UI.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:converters="clr-namespace:RestaurantPOS.UI.Converters">
+
+    <!--
+        WHY no StartupUri?
+        We launch MainWindow programmatically in App.xaml.cs after DI is ready.
+        StartupUri would bypass DI and create a window without its ViewModel.
+    -->
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+
+                <!-- Material Design base theme -->
+                <materialDesign:BundledTheme BaseTheme="Dark"
+                                             PrimaryColor="DeepPurple"
+                                             SecondaryColor="Amber" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Defaults.xaml" />
+
+                <!-- Our custom theme overrides -->
+                <ResourceDictionary Source="/Themes/Base.xaml" />
+                <ResourceDictionary Source="/Themes/Dark.xaml" />
+
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Global Converters -->
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+            <converters:BoolToSidebarWidthConverter x:Key="BoolToSidebarWidthConverter"/>
+        </ResourceDictionary>
+    </Application.Resources>
+
+</Application>

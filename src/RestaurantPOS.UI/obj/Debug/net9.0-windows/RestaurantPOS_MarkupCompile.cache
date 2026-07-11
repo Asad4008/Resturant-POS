@@ -1,0 +1,20 @@
+﻿RestaurantPOS
+
+
+winexe
+C#
+.cs
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.UI\obj\Debug\net9.0-windows\
+RestaurantPOS.UI
+none
+false
+TRACE;DEBUG;NET;NET9_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.UI\App.xaml
+17-134228603
+
+261623786813
+283-405925750
+Controls\SidebarNavItem.xaml;Themes\Base.xaml;Themes\Dark.xaml;Themes\Light.xaml;Views\Billing\BillingView.xaml;Views\Categories\CategoriesView.xaml;Views\Customers\CustomersView.xaml;Views\Dashboard\DashboardView.xaml;Views\Employees\EmployeesView.xaml;Views\Inventory\InventoryView.xaml;Views\KOT\KOTView.xaml;Views\Login\LoginView.xaml;Views\Menu\MenuView.xaml;Views\Reports\ReportsView.xaml;Views\Settings\SettingsView.xaml;Views\Shell\MainWindow.xaml;Views\Tables\TablesView.xaml;
+
+False
+

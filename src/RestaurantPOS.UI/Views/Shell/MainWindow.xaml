@@ -1,0 +1,318 @@
+<Window x:Class="RestaurantPOS.UI.Views.Shell.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:vm="clr-namespace:RestaurantPOS.UI.ViewModels"
+        xmlns:local="clr-namespace:RestaurantPOS.UI.Controls"
+        xmlns:converters="clr-namespace:RestaurantPOS.UI.Converters"
+        xmlns:dashboard="clr-namespace:RestaurantPOS.UI.Views.Dashboard"
+        xmlns:login="clr-namespace:RestaurantPOS.UI.Views.Login"
+        xmlns:categories="clr-namespace:RestaurantPOS.UI.Views.Categories"
+        xmlns:menu="clr-namespace:RestaurantPOS.UI.Views.Menu"
+        xmlns:tables="clr-namespace:RestaurantPOS.UI.Views.Tables"
+        xmlns:billing="clr-namespace:RestaurantPOS.UI.Views.Billing"
+        xmlns:inventory="clr-namespace:RestaurantPOS.UI.Views.Inventory"
+        xmlns:reports="clr-namespace:RestaurantPOS.UI.Views.Reports"
+        xmlns:customers="clr-namespace:RestaurantPOS.UI.Views.Customers"
+        xmlns:employees="clr-namespace:RestaurantPOS.UI.Views.Employees"
+        xmlns:settings="clr-namespace:RestaurantPOS.UI.Views.Settings"
+        xmlns:system="clr-namespace:System;assembly=System.Runtime"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=vm:ShellViewModel, IsDesignTimeCreatable=False}"
+        Title="RestaurantPOS"
+        Width="1280" Height="800"
+        MinWidth="1024" MinHeight="720"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource SurfaceBackground}"
+        WindowStyle="None"
+        AllowsTransparency="True">
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!--  DATA TEMPLATES — Maps ViewModels to Views                -->
+    <!-- WHY here in MainWindow resources?                          -->
+    <!-- The ContentControl in the content area uses these templates -->
+    <!-- to know WHICH View to render for each ViewModel type.       -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Themes/Base.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+
+            <!-- ViewModel → View mappings -->
+            <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+                <dashboard:DashboardView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:LoginViewModel}">
+                <login:LoginView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:CategoriesViewModel}">
+                <categories:CategoriesView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:MenuViewModel}">
+                <menu:MenuView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:TablesViewModel}">
+                <tables:TablesView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:BillingViewModel}">
+                <billing:BillingView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:InventoryViewModel}">
+                <inventory:InventoryView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:ReportsViewModel}">
+                <reports:ReportsView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:CustomersViewModel}">
+                <customers:CustomersView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:EmployeesViewModel}">
+                <employees:EmployeesView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+                <settings:SettingsView/>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Border CornerRadius="12" ClipToBounds="True">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="48"/>    <!-- Custom title bar -->
+                <RowDefinition Height="*"/>     <!-- Main content area -->
+                <RowDefinition Height="28"/>    <!-- Status bar -->
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/> <!-- Sidebar (collapsible) -->
+                <ColumnDefinition Width="*"/>    <!-- Content area -->
+            </Grid.ColumnDefinitions>
+
+            <!-- ══════════════════════════════════════════════════════ -->
+            <!--  CUSTOM TITLE BAR                                      -->
+            <!-- ══════════════════════════════════════════════════════ -->
+            <Border Grid.Row="0" Grid.ColumnSpan="2"
+                    Background="{DynamicResource SurfaceHeader}"
+                    MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>  <!-- Logo + App name -->
+                        <ColumnDefinition Width="*"/>     <!-- Drag area -->
+                        <ColumnDefinition Width="Auto"/>  <!-- Page title breadcrumb -->
+                        <ColumnDefinition Width="*"/>     <!-- Drag area -->
+                        <ColumnDefinition Width="Auto"/>  <!-- User info + controls -->
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Logo and App Name -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal"
+                                VerticalAlignment="Center" Margin="16,0,0,0">
+                        <Border Width="28" Height="28" CornerRadius="6"
+                                Background="{StaticResource BrandPrimary}">
+                            <TextBlock Text="🍽" FontSize="14"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="RestaurantPOS"
+                                   Foreground="{DynamicResource TextPrimary}"
+                                   FontSize="{StaticResource FontSizeMD}"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"
+                                   Margin="8,0,0,0"/>
+                    </StackPanel>
+
+                    <!-- Current Page Breadcrumb -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal"
+                                VerticalAlignment="Center">
+                        <TextBlock Text="{Binding PageTitle}"
+                                   Foreground="{DynamicResource TextSecondary}"
+                                   FontSize="{StaticResource FontSizeSM}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Right controls: user, theme toggle, window buttons -->
+                    <StackPanel Grid.Column="4" Orientation="Horizontal"
+                                VerticalAlignment="Center" Margin="0,0,8,0">
+
+                        <!-- Current user display -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,16,0">
+                            <Border Width="24" Height="24" CornerRadius="12"
+                                    Background="{StaticResource BrandPrimary}">
+                                <TextBlock Text="{Binding CurrentUserName[0]}"
+                                           Foreground="White"
+                                           FontSize="11" FontWeight="Bold"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Margin="6,0,0,0">
+                                <TextBlock Text="{Binding CurrentUserName}"
+                                           Foreground="{DynamicResource TextPrimary}"
+                                           FontSize="11" FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding CurrentUserRole}"
+                                           Foreground="{DynamicResource TextSecondary}"
+                                           FontSize="10"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Theme Toggle -->
+                        <Button Command="{Binding ToggleThemeCommand}"
+                                Style="{StaticResource MaterialDesignIconButton}"
+                                ToolTip="Toggle Dark/Light Theme"
+                                Foreground="{DynamicResource TextSecondary}">
+                            <materialDesign:PackIcon Kind="ThemeLightDark" Width="18" Height="18"/>
+                        </Button>
+
+                        <!-- Window Minimize -->
+                        <Button x:Name="BtnMinimize"
+                                Style="{StaticResource MaterialDesignIconButton}"
+                                Click="BtnMinimize_Click"
+                                ToolTip="Minimize"
+                                Foreground="{DynamicResource TextSecondary}">
+                            <materialDesign:PackIcon Kind="WindowMinimize" Width="16" Height="16"/>
+                        </Button>
+
+                        <!-- Window Maximize / Restore -->
+                        <Button x:Name="BtnMaximize"
+                                Style="{StaticResource MaterialDesignIconButton}"
+                                Click="BtnMaximize_Click"
+                                ToolTip="Maximize"
+                                Foreground="{DynamicResource TextSecondary}">
+                            <materialDesign:PackIcon Kind="WindowMaximize" Width="16" Height="16"/>
+                        </Button>
+
+                        <!-- Window Close -->
+                        <Button x:Name="BtnClose"
+                                Style="{StaticResource MaterialDesignIconButton}"
+                                Click="BtnClose_Click"
+                                ToolTip="Close"
+                                Foreground="{DynamicResource BrandDanger}">
+                            <materialDesign:PackIcon Kind="Close" Width="16" Height="16"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ══════════════════════════════════════════════════════ -->
+            <!--  LEFT SIDEBAR                                          -->
+            <!-- ══════════════════════════════════════════════════════ -->
+            <Border Grid.Row="1" Grid.Column="0"
+                    Background="{DynamicResource SurfaceSidebar}">
+                <Border.Width>
+                    <Binding Path="IsSidebarExpanded"
+                             Converter="{StaticResource BoolToSidebarWidthConverter}"/>
+                </Border.Width>
+
+                <DockPanel>
+                    <!-- Collapse / Expand Toggle -->
+                    <Button DockPanel.Dock="Top"
+                            Command="{Binding ToggleSidebarCommand}"
+                            Style="{StaticResource MaterialDesignIconButton}"
+                            HorizontalAlignment="Right"
+                            Margin="4,8,4,4"
+                            ToolTip="Collapse / Expand sidebar"
+                            Foreground="#9191A8">
+                        <materialDesign:PackIcon Kind="MenuOpen" Width="20" Height="20"/>
+                    </Button>
+
+                    <!-- Navigation Items -->
+                    <ScrollViewer DockPanel.Dock="Top"
+                                  VerticalScrollBarVisibility="Hidden">
+                        <StackPanel>
+                            <local:SidebarNavItem x:Name="NavDashboard"
+                                Icon="ViewDashboard"
+                                Label="Dashboard"
+                                Route="Dashboard"
+                                Command="{Binding NavigateToCommand}"
+                                IsExpanded="{Binding IsSidebarExpanded}"/>
+
+                            <Separator Margin="12,4" Background="#2E2E3E"/>
+
+                            <TextBlock Text="ORDERS"
+                                       Foreground="#5A5A72" FontSize="9"
+                                       FontWeight="Bold" Margin="16,8,0,4"
+                                       Visibility="{Binding IsSidebarExpanded,
+                                           Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+                            <local:SidebarNavItem Icon="Food"           Label="Billing"    Route="Billing"    Command="{Binding NavigateToCommand}" IsExpanded="{Binding IsSidebarExpanded}"/>
+                            <local:SidebarNavItem Icon="TableFurniture" Label="Tables"     Route="Tables"     Command="{Binding NavigateToCommand}" IsExpanded="{Binding IsSidebarExpanded}"/>
+                            <local:SidebarNavItem Icon="TruckDelivery"  Label="Delivery"   Route="Delivery"   Command="{Binding NavigateToCommand}" IsExpanded="{Binding IsSidebarExpanded}"/>
+
+                            <Separator Margin="12,4" Background="#2E2E3E"/>
+
+                            <TextBlock Text="MANAGEMENT"
+                                       Foreground="#5A5A72" FontSize="9"
+                                       FontWeight="Bold" Margin="16,8,0,4"
+                                       Visibility="{Binding IsSidebarExpanded,
+                                           Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+                            <local:SidebarNavItem Icon="Hamburger"      Label="Menu"       Route="Menu"       Command="{Binding NavigateToCommand}" IsExpanded="{Binding IsSidebarExpanded}"/>
+                            <local:SidebarNavItem Icon="TagMultiple"    Label="Categories" Route="Categories" Command="{Binding NavigateToCommand}" IsExpanded="{Binding IsSidebarExpanded}"/>
+                            <local:SidebarNavItem Icon="Package"        Label="Inventory"  Route="Inventory"  Command="{Binding NavigateToCommand}" IsExpanded="{Binding IsSidebarExpanded}"/>
+                            <local:SidebarNavItem Icon="AccountGroup"   Label="Customers"  Route="Customers"  Command="{Binding NavigateToCommand}" IsExpanded="{Binding IsSidebarExpanded}"/>
+                            <local:SidebarNavItem Icon="BadgeAccount"   Label="Employees"  Route="Employees"  Command="{Binding NavigateToCommand}" IsExpanded="{Binding IsSidebarExpanded}"/>
+
+                            <Separator Margin="12,4" Background="#2E2E3E"/>
+
+                            <TextBlock Text="ANALYTICS"
+                                       Foreground="#5A5A72" FontSize="9"
+                                       FontWeight="Bold" Margin="16,8,0,4"
+                                       Visibility="{Binding IsSidebarExpanded,
+                                           Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+                            <local:SidebarNavItem Icon="ChartBar"       Label="Reports"    Route="Reports"    Command="{Binding NavigateToCommand}" IsExpanded="{Binding IsSidebarExpanded}"/>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Settings at bottom -->
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,0,0,8">
+                        <Separator Margin="12,4" Background="#2E2E3E"/>
+                        <local:SidebarNavItem Icon="Cog" Label="Settings" Route="Settings" Command="{Binding NavigateToCommand}" IsExpanded="{Binding IsSidebarExpanded}"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- ══════════════════════════════════════════════════════ -->
+            <!--  MAIN CONTENT AREA                                     -->
+            <!-- ContentControl renders the current ViewModel's View   -->
+            <!-- via implicit DataTemplates.                            -->
+            <!-- ══════════════════════════════════════════════════════ -->
+            <Border Grid.Row="1" Grid.Column="1"
+                    Background="{DynamicResource SurfaceBackground}">
+                <ContentControl Content="{Binding CurrentView}"
+                                Focusable="False"/>
+            </Border>
+
+            <!-- ══════════════════════════════════════════════════════ -->
+            <!--  STATUS BAR                                            -->
+            <!-- ══════════════════════════════════════════════════════ -->
+            <Border Grid.Row="2" Grid.ColumnSpan="2"
+                    Background="{DynamicResource StatusBarBackground}">
+                <Grid Margin="12,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                               Text="{Binding StatusMessage}"
+                               Foreground="{DynamicResource TextMuted}"
+                               FontSize="{StaticResource FontSizeXS}"
+                               VerticalAlignment="Center"/>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <TextBlock Text="{Binding Source={x:Static system:DateTime.Now}, 
+                                         StringFormat='{}{0:dd MMM yyyy  hh:mm tt}',
+                                         UpdateSourceTrigger=Default}"
+                                   Foreground="{DynamicResource TextMuted}"
+                                   FontSize="{StaticResource FontSizeXS}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+        </Grid>
+    </Border>
+
+</Window>

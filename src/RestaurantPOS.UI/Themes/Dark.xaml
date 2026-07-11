@@ -1,0 +1,52 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- DARK.XAML — Dark theme color surface definitions -->
+
+    <!-- ── Surfaces ───────────────────────────────────────────── -->
+    <SolidColorBrush x:Key="SurfaceBackground"   Color="#0F0F13"/>  <!-- Deepest background -->
+    <SolidColorBrush x:Key="SurfaceCard"         Color="#1A1A23"/>  <!-- Card surfaces -->
+    <SolidColorBrush x:Key="SurfaceElevated"     Color="#22222F"/>  <!-- Elevated panels -->
+    <SolidColorBrush x:Key="SurfaceSidebar"      Color="#13131A"/>  <!-- Left navigation -->
+    <SolidColorBrush x:Key="SurfaceHeader"       Color="#1A1A23"/>  <!-- Top bar -->
+    <SolidColorBrush x:Key="SurfaceInput"        Color="#2A2A38"/>  <!-- TextBox, ComboBox -->
+    <SolidColorBrush x:Key="SurfaceHover"        Color="#2E2E3E"/>  <!-- Mouse-over state -->
+    <SolidColorBrush x:Key="SurfaceDivider"      Color="#2E2E3E"/>  <!-- Separator lines -->
+
+    <!-- ── Text ───────────────────────────────────────────────── -->
+    <SolidColorBrush x:Key="TextPrimary"         Color="#F1F1F5"/>  <!-- Main body text -->
+    <SolidColorBrush x:Key="TextSecondary"       Color="#9191A8"/>  <!-- Labels, captions -->
+    <SolidColorBrush x:Key="TextMuted"           Color="#5A5A72"/>  <!-- Disabled, placeholders -->
+    <SolidColorBrush x:Key="TextOnBrand"         Color="#FFFFFF"/>  <!-- Text on brand-colored bg -->
+    <SolidColorBrush x:Key="TextAccent"          Color="#A78BFA"/>  <!-- Highlighted numbers -->
+
+    <!-- ── Sidebar nav item states ───────────────────────────── -->
+    <SolidColorBrush x:Key="NavItemActive"       Color="#7C3AED22"/><!-- Active bg (translucent) -->
+    <SolidColorBrush x:Key="NavItemActiveText"   Color="#A78BFA"/>
+    <SolidColorBrush x:Key="NavItemHover"        Color="#FFFFFF0A"/>
+
+    <!-- ── Numpad ─────────────────────────────────────────────── -->
+    <SolidColorBrush x:Key="NumpadBackground"    Color="#22222F"/>
+    <SolidColorBrush x:Key="NumpadText"          Color="#F1F1F5"/>
+    <SolidColorBrush x:Key="NumpadSpecial"       Color="#7C3AED"/>  <!-- Clear / Backspace -->
+
+    <!-- ── Menu Item Card ─────────────────────────────────────── -->
+    <SolidColorBrush x:Key="MenuCardBackground"  Color="#1E1E2C"/>
+    <SolidColorBrush x:Key="MenuCardBorder"      Color="#2E2E3E"/>
+    <SolidColorBrush x:Key="MenuCardHover"       Color="#25253A"/>
+    <SolidColorBrush x:Key="MenuCardFavorite"    Color="#F59E0B22"/>
+
+    <!-- ── Cart / Order Panel ─────────────────────────────────── -->
+    <SolidColorBrush x:Key="CartBackground"      Color="#13131A"/>
+    <SolidColorBrush x:Key="CartItemOdd"         Color="#1A1A23"/>
+    <SolidColorBrush x:Key="CartItemEven"        Color="#16161F"/>
+    <SolidColorBrush x:Key="CartTotalBg"         Color="#7C3AED"/>
+
+    <!-- ── Status bar at bottom ───────────────────────────────── -->
+    <SolidColorBrush x:Key="StatusBarBackground" Color="#0A0A10"/>
+
+    <!-- ── Window chrome ─────────────────────────────────────── -->
+    <SolidColorBrush x:Key="TitleBarBackground"  Color="#0F0F13"/>
+    <SolidColorBrush x:Key="TitleBarText"        Color="#F1F1F5"/>
+
+</ResourceDictionary>

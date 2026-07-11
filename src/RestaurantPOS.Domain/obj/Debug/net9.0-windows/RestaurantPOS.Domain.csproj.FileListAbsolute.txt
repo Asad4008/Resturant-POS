@@ -1,0 +1,15 @@
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Domain\bin\Debug\net9.0-windows\RestaurantPOS.Domain.deps.json
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Domain\bin\Debug\net9.0-windows\RestaurantPOS.Domain.dll
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Domain\bin\Debug\net9.0-windows\RestaurantPOS.Domain.pdb
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Domain\bin\Debug\net9.0-windows\RestaurantPOS.Shared.dll
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Domain\bin\Debug\net9.0-windows\RestaurantPOS.Shared.pdb
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Domain\obj\Debug\net9.0-windows\RestaurantPOS.Domain.csproj.AssemblyReference.cache
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Domain\obj\Debug\net9.0-windows\RestaurantPOS.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Domain\obj\Debug\net9.0-windows\RestaurantPOS.Domain.AssemblyInfoInputs.cache
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Domain\obj\Debug\net9.0-windows\RestaurantPOS.Domain.AssemblyInfo.cs
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Domain\obj\Debug\net9.0-windows\RestaurantPOS.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Domain\obj\Debug\net9.0-windows\Restaura.05DF0BA3.Up2Date
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Domain\obj\Debug\net9.0-windows\RestaurantPOS.Domain.dll
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Domain\obj\Debug\net9.0-windows\refint\RestaurantPOS.Domain.dll
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Domain\obj\Debug\net9.0-windows\RestaurantPOS.Domain.pdb
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Domain\obj\Debug\net9.0-windows\ref\RestaurantPOS.Domain.dll

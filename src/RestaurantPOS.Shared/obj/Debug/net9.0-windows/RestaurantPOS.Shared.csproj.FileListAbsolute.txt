@@ -1,0 +1,12 @@
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Shared\obj\Debug\net9.0-windows\RestaurantPOS.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Shared\obj\Debug\net9.0-windows\RestaurantPOS.Shared.AssemblyInfoInputs.cache
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Shared\obj\Debug\net9.0-windows\RestaurantPOS.Shared.AssemblyInfo.cs
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Shared\obj\Debug\net9.0-windows\RestaurantPOS.Shared.csproj.CoreCompileInputs.cache
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Shared\bin\Debug\net9.0-windows\RestaurantPOS.Shared.deps.json
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Shared\bin\Debug\net9.0-windows\RestaurantPOS.Shared.dll
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Shared\bin\Debug\net9.0-windows\RestaurantPOS.Shared.pdb
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Shared\obj\Debug\net9.0-windows\RestaurantPOS.Shared.dll
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Shared\obj\Debug\net9.0-windows\refint\RestaurantPOS.Shared.dll
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Shared\obj\Debug\net9.0-windows\RestaurantPOS.Shared.pdb
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Shared\obj\Debug\net9.0-windows\ref\RestaurantPOS.Shared.dll
+C:\Users\Muhammad Asad Bhatti\.gemini\antigravity-ide\scratch\RestaurantPOS\src\RestaurantPOS.Shared\obj\Debug\net9.0-windows\RestaurantPOS.Shared.csproj.AssemblyReference.cache

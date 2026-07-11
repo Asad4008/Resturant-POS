@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "dgSpecHash": "F9pQxXpStgs=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Muhammad Asad Bhatti\\.gemini\\antigravity-ide\\scratch\\RestaurantPOS\\src\\RestaurantPOS.Application\\RestaurantPOS.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Muhammad Asad Bhatti\\.nuget\\packages\\automapper\\13.0.1\\automapper.13.0.1.nupkg.sha512",
+    "C:\\Users\\Muhammad Asad Bhatti\\.nuget\\packages\\bcrypt.net-next\\4.2.0\\bcrypt.net-next.4.2.0.nupkg.sha512",
+    "C:\\Users\\Muhammad Asad Bhatti\\.nuget\\packages\\fluentvalidation\\11.11.0\\fluentvalidation.11.11.0.nupkg.sha512",
+    "C:\\Users\\Muhammad Asad Bhatti\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\9.0.0\\microsoft.extensions.dependencyinjection.abstractions.9.0.0.nupkg.sha512",
+    "C:\\Users\\Muhammad Asad Bhatti\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\9.0.0\\microsoft.extensions.logging.abstractions.9.0.0.nupkg.sha512",
+    "C:\\Users\\Muhammad Asad Bhatti\\.nuget\\packages\\microsoft.extensions.options\\6.0.0\\microsoft.extensions.options.6.0.0.nupkg.sha512",
+    "C:\\Users\\Muhammad Asad Bhatti\\.nuget\\packages\\microsoft.extensions.primitives\\6.0.0\\microsoft.extensions.primitives.6.0.0.nupkg.sha512",
+    "C:\\Users\\Muhammad Asad Bhatti\\.nuget\\packages\\system.runtime.compilerservices.unsafe\\6.0.0\\system.runtime.compilerservices.unsafe.6.0.0.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'AutoMapper' 13.0.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-rvv3-g6hj-g44x",
+      "projectPath": "C:\\Users\\Muhammad Asad Bhatti\\.gemini\\antigravity-ide\\scratch\\RestaurantPOS\\src\\RestaurantPOS.Application\\RestaurantPOS.Application.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\Muhammad Asad Bhatti\\.gemini\\antigravity-ide\\scratch\\RestaurantPOS\\src\\RestaurantPOS.Application\\RestaurantPOS.Application.csproj",
+      "libraryId": "AutoMapper",
+      "targetGraphs": [
+        "net9.0-windows7.0"
+      ]
+    }
+  ]
+}

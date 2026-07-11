@@ -1,0 +1,132 @@
+{
+  "version": 3,
+  "targets": {
+    "net9.0-windows7.0": {
+      "BCrypt.Net-Next/4.2.0": {
+        "type": "package",
+        "compile": {
+          "lib/netstandard2.1/BCrypt-Net-Next.dll": {}
+        },
+        "runtime": {
+          "lib/netstandard2.1/BCrypt-Net-Next.dll": {}
+        }
+      },
+      "RestaurantPOS.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "dependencies": {
+          "BCrypt.Net-Next": "4.2.0"
+        },
+        "compile": {
+          "bin/placeholder/RestaurantPOS.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/RestaurantPOS.Shared.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "BCrypt.Net-Next/4.2.0": {
+      "sha512": "gwLD2KfCuwQesP17aVh4h6lpiMPEVt5Lbpndo0ej903hNUUTtyxt3ARdDjmuydBRTAUICc7OVKVbaOvc6SQYXA==",
+      "type": "package",
+      "path": "bcrypt.net-next/4.2.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "bcrypt.net-next.4.2.0.nupkg.sha512",
+        "bcrypt.net-next.nuspec",
+        "ico.png",
+        "lib/net10.0/BCrypt-Net-Next.dll",
+        "lib/net10.0/BCrypt.Net-Next.xml",
+        "lib/net462/BCrypt-Net-Next.dll",
+        "lib/net462/BCrypt.Net-Next.xml",
+        "lib/net472/BCrypt-Net-Next.dll",
+        "lib/net472/BCrypt.Net-Next.xml",
+        "lib/net48/BCrypt-Net-Next.dll",
+        "lib/net48/BCrypt.Net-Next.xml",
+        "lib/netstandard2.0/BCrypt-Net-Next.dll",
+        "lib/netstandard2.0/BCrypt.Net-Next.xml",
+        "lib/netstandard2.1/BCrypt-Net-Next.dll",
+        "lib/netstandard2.1/BCrypt.Net-Next.xml",
+        "readme.md"
+      ]
+    },
+    "RestaurantPOS.Shared/1.0.0": {
+      "type": "project",
+      "path": "../RestaurantPOS.Shared/RestaurantPOS.Shared.csproj",
+      "msbuildProject": "../RestaurantPOS.Shared/RestaurantPOS.Shared.csproj"
+    }
+  },
+  "projectFileDependencyGroups": {
+    "net9.0-windows7.0": [
+      "RestaurantPOS.Shared >= 1.0.0"
+    ]
+  },
+  "packageFolders": {
+    "C:\\Users\\Muhammad Asad Bhatti\\.nuget\\packages\\": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "C:\\Users\\Muhammad Asad Bhatti\\.gemini\\antigravity-ide\\scratch\\RestaurantPOS\\src\\RestaurantPOS.Domain\\RestaurantPOS.Domain.csproj",
+      "projectName": "RestaurantPOS.Domain",
+      "projectPath": "C:\\Users\\Muhammad Asad Bhatti\\.gemini\\antigravity-ide\\scratch\\RestaurantPOS\\src\\RestaurantPOS.Domain\\RestaurantPOS.Domain.csproj",
+      "packagesPath": "C:\\Users\\Muhammad Asad Bhatti\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Muhammad Asad Bhatti\\.gemini\\antigravity-ide\\scratch\\RestaurantPOS\\src\\RestaurantPOS.Domain\\obj\\",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "C:\\Users\\Muhammad Asad Bhatti\\AppData\\Roaming\\NuGet\\NuGet.Config"
+      ],
+      "originalTargetFrameworks": [
+        "net9.0-windows"
+      ],
+      "sources": {
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "net9.0-windows7.0": {
+          "targetAlias": "net9.0-windows",
+          "projectReferences": {
+            "C:\\Users\\Muhammad Asad Bhatti\\.gemini\\antigravity-ide\\scratch\\RestaurantPOS\\src\\RestaurantPOS.Shared\\RestaurantPOS.Shared.csproj": {
+              "projectPath": "C:\\Users\\Muhammad Asad Bhatti\\.gemini\\antigravity-ide\\scratch\\RestaurantPOS\\src\\RestaurantPOS.Shared\\RestaurantPOS.Shared.csproj"
+            }
+          }
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      },
+      "SdkAnalysisLevel": "9.0.300"
+    },
+    "frameworks": {
+      "net9.0-windows7.0": {
+        "targetAlias": "net9.0-windows",
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "frameworkReferences": {
+          "Microsoft.NETCore.App": {
+            "privateAssets": "all"
+          }
+        },
+        "runtimeIdentifierGraphPath": "C:\\Users\\Muhammad Asad Bhatti\\.gemini\\antigravity-ide\\scratch\\RestaurantPOS\\.dotnet\\sdk\\9.0.315/PortableRuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}

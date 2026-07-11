@@ -1,0 +1,67 @@
+<UserControl x:Class="RestaurantPOS.UI.Controls.SidebarNavItem"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             x:Name="Root">
+
+    <Button Click="NavButton_Click"
+            Height="44"
+            Background="Transparent"
+            BorderThickness="0"
+            Cursor="Hand">
+        <Button.Template>
+            <ControlTemplate TargetType="Button">
+                <Border x:Name="Bg"
+                        Background="Transparent"
+                        CornerRadius="8"
+                        Margin="6,2">
+                    <Grid>
+                        <!-- Active indicator strip -->
+                        <Border x:Name="ActiveStrip"
+                                Width="3" CornerRadius="2"
+                                Background="{StaticResource BrandPrimary}"
+                                HorizontalAlignment="Left"
+                                Opacity="0"/>
+
+                        <StackPanel Orientation="Horizontal"
+                                    Margin="12,0,12,0"
+                                    VerticalAlignment="Center">
+                            <materialDesign:PackIcon
+                                x:Name="NavIcon"
+                                Kind="{Binding Icon, ElementName=Root}"
+                                Width="20" Height="20"
+                                Foreground="#9191A8"
+                                VerticalAlignment="Center"/>
+
+                            <TextBlock
+                                x:Name="NavText"
+                                Text="{Binding Label, ElementName=Root}"
+                                Foreground="#9191A8"
+                                FontSize="13"
+                                FontWeight="Medium"
+                                VerticalAlignment="Center"
+                                Margin="10,0,0,0"
+                                Visibility="{Binding IsExpanded, ElementName=Root,
+                                    Converter={StaticResource BoolToVisibilityConverter}}"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="Bg" Property="Background"
+                                Value="{StaticResource NavItemHover}"/>
+                    </Trigger>
+                    <DataTrigger Binding="{Binding IsActive, ElementName=Root}" Value="True">
+                        <Setter TargetName="Bg" Property="Background"
+                                Value="{StaticResource NavItemActive}"/>
+                        <Setter TargetName="ActiveStrip" Property="Opacity" Value="1"/>
+                        <Setter TargetName="NavIcon" Property="Foreground" Value="White"/>
+                        <Setter TargetName="NavText" Property="Foreground" Value="White"/>
+                    </DataTrigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Button.Template>
+    </Button>
+
+</UserControl>

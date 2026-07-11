@@ -1,0 +1,360 @@
+<UserControl x:Class="RestaurantPOS.UI.Views.Billing.BillingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:vm="clr-namespace:RestaurantPOS.UI.ViewModels"
+             xmlns:enums="clr-namespace:RestaurantPOS.Domain.Enums;assembly=RestaurantPOS.Domain"
+             mc:Ignorable="d" 
+             d:DesignHeight="768" d:DesignWidth="1024"
+             d:DataContext="{d:DesignInstance Type=vm:BillingViewModel, IsDesignTimeCreatable=False}">
+
+    <Grid Background="{DynamicResource SurfaceBackground}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="380"/>  <!-- Left: Order Basket & Totals -->
+            <ColumnDefinition Width="1"/>    <!-- Divider -->
+            <ColumnDefinition Width="*"/>    <!-- Right: Menu Catalog -->
+        </Grid.ColumnDefinitions>
+
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <!-- LEFT PANEL: BASKET & TOTALS                                -->
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <Grid Grid.Column="0" Background="{DynamicResource CartBackground}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/> <!-- Table & Waiter Info -->
+                <RowDefinition Height="*"/>    <!-- Basket Items List -->
+                <RowDefinition Height="Auto"/> <!-- Discount Form -->
+                <RowDefinition Height="Auto"/> <!-- Totals Display -->
+                <RowDefinition Height="Auto"/> <!-- Action Buttons -->
+            </Grid.RowDefinitions>
+
+            <!-- 1. Table & Waiter Header -->
+            <Border Grid.Row="0" Background="{DynamicResource SurfaceHeader}" Padding="16,12" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource SurfaceDivider}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Row="0" Grid.Column="0">
+                        <TextBlock Text="{Binding CurrentTable.TableNumber, FallbackValue='DINE-IN ORDER'}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+                        <TextBlock Text="{Binding CurrentOrder.OrderNumber}" FontSize="11" Foreground="{DynamicResource TextMuted}" Margin="0,2,0,0"/>
+                    </StackPanel>
+
+                    <!-- Waiter Selector -->
+                    <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,10,0,0">
+                        <TextBlock Text="Assign Waiter" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,4"/>
+                        <ComboBox ItemsSource="{Binding Waiters}" 
+                                  SelectedItem="{Binding SelectedWaiter}"
+                                  DisplayMemberPath="FullName"
+                                  Background="{DynamicResource SurfaceInput}"
+                                  Foreground="{DynamicResource TextPrimary}"
+                                  BorderThickness="0" Padding="8,6"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- 2. Basket List -->
+            <ListView Grid.Row="1" ItemsSource="{Binding OrderItems}" 
+                      Background="Transparent" BorderThickness="0" Margin="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource SurfaceDivider}"/>
+                        <Setter Property="Padding" Value="12,8"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Style.Triggers>
+                            <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                                <Setter Property="Background" Value="{DynamicResource CartItemOdd}"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </ListView.ItemContainerStyle>
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding ItemName}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                    <TextBlock Text="{Binding UnitPrice, StringFormat='Rs. {0}'}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                                    <TextBlock Text=" x " FontSize="12" Foreground="{DynamicResource TextMuted}"/>
+                                    <TextBlock Text="{Binding Quantity}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextAccent}"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Quantity Adjusters & Delete -->
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Content="-" Width="28" Height="28" Margin="0,0,4,0"
+                                        Command="{Binding DataContext.RemoveItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"
+                                        Style="{StaticResource MaterialDesignFloatingActionMiniLightButton}" Background="{DynamicResource SurfaceInput}" BorderThickness="0" Foreground="{DynamicResource TextPrimary}"/>
+                                <Button Content="+" Width="28" Height="28" Margin="0,0,8,0"
+                                        Command="{Binding DataContext.AddItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding MenuItem}"
+                                        Style="{StaticResource MaterialDesignFloatingActionMiniLightButton}" Background="{DynamicResource SurfaceInput}" BorderThickness="0" Foreground="{DynamicResource TextPrimary}"/>
+                                <Button Width="28" Height="28"
+                                        Command="{Binding DataContext.DeleteItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"
+                                        Style="{StaticResource MaterialDesignFloatingActionMiniLightButton}" Background="#3A1A1A" BorderThickness="0">
+                                    <md:PackIcon Kind="Delete" Width="14" Height="14" Foreground="#EF4444"/>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <!-- 3. Discount Setup -->
+            <Border Grid.Row="2" Background="{DynamicResource SurfaceHeader}" Padding="16,8" BorderThickness="0,1,0,1" BorderBrush="{DynamicResource SurfaceDivider}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="70"/>
+                        <ColumnDefinition Width="80"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Discount" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}" FontSize="13"/>
+                    
+                    <ComboBox Grid.Column="1" SelectedValue="{Binding DiscountType}" SelectedValuePath="Tag"
+                              Background="{DynamicResource SurfaceInput}" Foreground="{DynamicResource TextPrimary}" BorderThickness="0" Padding="6,4" Margin="4,0" VerticalAlignment="Center">
+                        <ComboBoxItem Content="%" Tag="{x:Static enums:DiscountType.Percentage}"/>
+                        <ComboBoxItem Content="Rs." Tag="{x:Static enums:DiscountType.Fixed}"/>
+                    </ComboBox>
+
+                    <TextBox Grid.Column="2" Text="{Binding DiscountValue, UpdateSourceTrigger=PropertyChanged}"
+                             Background="{DynamicResource SurfaceInput}" Foreground="{DynamicResource TextPrimary}" BorderThickness="0" Padding="8,4" VerticalAlignment="Center" HorizontalContentAlignment="Right"/>
+                </Grid>
+            </Border>
+
+            <!-- 4. Financial Calculations -->
+            <Border Grid.Row="3" Background="{DynamicResource SurfaceHeader}" Padding="16" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource SurfaceDivider}">
+                <StackPanel>
+                    <Grid Margin="0,0,0,6">
+                        <TextBlock Text="Sub Total" Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBlock Text="{Binding SubTotal, StringFormat='Rs. {0:N0}'}" HorizontalAlignment="Right" Foreground="{DynamicResource TextPrimary}"/>
+                    </Grid>
+                    <Grid Margin="0,0,0,6">
+                        <TextBlock Text="Discount" Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBlock Text="{Binding DiscountAmount, StringFormat='-Rs. {0:N0}'}" HorizontalAlignment="Right" Foreground="#EF4444"/>
+                    </Grid>
+                    <Grid Margin="0,0,0,6">
+                        <TextBlock Text="GST (16%)" Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBlock Text="{Binding GstAmount, StringFormat='Rs. {0:N0}'}" HorizontalAlignment="Right" Foreground="{DynamicResource TextPrimary}"/>
+                    </Grid>
+                    <Grid Margin="0,0,0,6">
+                        <TextBlock Text="Service Charge (5%)" Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBlock Text="{Binding ServiceCharge, StringFormat='Rs. {0:N0}'}" HorizontalAlignment="Right" Foreground="{DynamicResource TextPrimary}"/>
+                    </Grid>
+                    <Separator Background="{DynamicResource SurfaceDivider}" Margin="0,6"/>
+                    <Grid>
+                        <TextBlock Text="GRAND TOTAL" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextAccent}"/>
+                        <TextBlock Text="{Binding GrandTotal, StringFormat='Rs. {0:N0}'}" FontSize="18" FontWeight="Black" HorizontalAlignment="Right" Foreground="{DynamicResource TextAccent}"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 5. Bottom Action Buttons -->
+            <Border Grid.Row="4" Padding="16,12" Background="{DynamicResource SurfaceHeader}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="1.2*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <Button Grid.Column="0" Content="SAVE" Background="{DynamicResource SurfaceInput}" Foreground="{DynamicResource TextPrimary}" Margin="0,0,6,0" Command="{Binding SaveOrderCommand}" BorderThickness="0"/>
+                    <Button Grid.Column="1" Content="SEND KOT" Background="{DynamicResource SurfaceInput}" Foreground="{DynamicResource TextPrimary}" Margin="0,0,6,0" Command="{Binding PrintKOTCommand}" BorderThickness="0"/>
+                    <Button Grid.Column="2" Content="CHECKOUT" Background="{DynamicResource BrandPrimary}" Foreground="{DynamicResource TextOnBrand}" FontWeight="Bold" Command="{Binding OpenCheckoutCommand}" BorderThickness="0"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Divider -->
+        <Border Grid.Column="1" Background="{DynamicResource SurfaceDivider}"/>
+
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <!-- RIGHT PANEL: CATALOG                                       -->
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <Grid Grid.Column="2" Margin="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/> <!-- Categories -->
+                <RowDefinition Height="Auto"/> <!-- Search & Info -->
+                <RowDefinition Height="*"/>    <!-- Items Wrap Grid -->
+            </Grid.RowDefinitions>
+
+            <!-- 1. Categories Header ItemsControl -->
+            <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="0,0,0,12">
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton Content="All Items" 
+                                 Style="{StaticResource MaterialDesignTabRadioButton}"
+                                 IsChecked="True" 
+                                 Command="{Binding SelectCategoryCommand}" 
+                                 CommandParameter="{x:Null}"
+                                 Margin="0,0,8,0"/>
+                    
+                    <ItemsControl ItemsSource="{Binding Categories}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <RadioButton Content="{Binding Name}" 
+                                             Style="{StaticResource MaterialDesignTabRadioButton}"
+                                             Command="{Binding DataContext.SelectCategoryCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" 
+                                             CommandParameter="{Binding}"
+                                             Margin="0,0,8,0"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 2. Search Box -->
+            <Border Grid.Row="1" Background="{DynamicResource SurfaceCard}" CornerRadius="{StaticResource RadiusMD}" Padding="12,8" Margin="0,0,0,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <md:PackIcon Kind="Search" Width="20" Height="20" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBox Grid.Column="1" Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                             Background="Transparent" Foreground="{DynamicResource TextPrimary}"
+                             BorderThickness="0" Padding="0" VerticalAlignment="Center"
+                             md:HintAssist.Hint="Search menu items by code or name..."/>
+                </Grid>
+            </Border>
+
+            <!-- 3. Grid Menu Items -->
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding FilteredMenuItems}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" Margin="0,0,-12,0"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,12,12"
+                                    Command="{Binding DataContext.AddItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding}">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{DynamicResource MenuCardBackground}"
+                                                BorderBrush="{DynamicResource MenuCardBorder}"
+                                                BorderThickness="1"
+                                                CornerRadius="{StaticResource RadiusMD}"
+                                                Width="148" Height="130" Padding="12" Cursor="Hand">
+                                            <Grid>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto"/> <!-- Code -->
+                                                    <RowDefinition Height="*"/>    <!-- Name -->
+                                                    <RowDefinition Height="Auto"/> <!-- Price -->
+                                                </Grid.RowDefinitions>
+
+                                                <!-- Code -->
+                                                <TextBlock Grid.Row="0" Text="{Binding Code}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMuted}"/>
+
+                                                <!-- Name -->
+                                                <TextBlock Grid.Row="1" Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" 
+                                                           Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" MaxHeight="50"
+                                                           VerticalAlignment="Center" Margin="0,4,0,4"/>
+
+                                                <!-- Price -->
+                                                <TextBlock Grid.Row="2" Text="{Binding SalePrice, StringFormat='Rs. {0}'}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextAccent}"/>
+                                            </Grid>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <!-- CHECKOUT DIALOG OVERLAY                                    -->
+        <!-- ══════════════════════════════════════════════════════════ -->
+        <Grid Grid.Column="0" Grid.ColumnSpan="3" Background="#AA000000"
+              Visibility="{Binding IsCheckoutDialogOpen, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Border Width="400" Height="450" Background="{DynamicResource SurfaceCard}" CornerRadius="{StaticResource RadiusLG}"
+                    BorderBrush="{DynamicResource SurfaceDivider}" BorderThickness="1"
+                    VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Grid Margin="24">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/> <!-- Header -->
+                        <RowDefinition Height="*"/>    <!-- Form content -->
+                        <RowDefinition Height="Auto"/> <!-- Actions -->
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="PAYMENT &amp; CHECKOUT" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,16"/>
+
+                    <StackPanel Grid.Row="1">
+                        <!-- Total Payable -->
+                        <Border Background="{DynamicResource SurfaceInput}" CornerRadius="{StaticResource RadiusMD}" Padding="16,12" Margin="0,0,0,12">
+                            <Grid>
+                                <TextBlock Text="Total Payable" FontSize="14" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding GrandTotal, StringFormat='Rs. {0:N0}'}" FontSize="20" FontWeight="Black" Foreground="{DynamicResource TextAccent}" HorizontalAlignment="Right"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Method -->
+                        <TextBlock Text="Payment Method" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,6"/>
+                        <ComboBox SelectedItem="{Binding SelectedPaymentMethod}" Margin="0,0,0,12"
+                                  Background="{DynamicResource SurfaceInput}" Foreground="{DynamicResource TextPrimary}" BorderThickness="0" Padding="10,8">
+                            <ComboBox.Resources>
+                                <Style TargetType="ComboBoxItem">
+                                    <Setter Property="Background" Value="{DynamicResource SurfaceInput}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+                                </Style>
+                            </ComboBox.Resources>
+                            <x:Static Member="enums:PaymentMethod.Cash"/>
+                            <x:Static Member="enums:PaymentMethod.Card"/>
+                            <x:Static Member="enums:PaymentMethod.JazzCash"/>
+                            <x:Static Member="enums:PaymentMethod.EasyPaisa"/>
+                        </ComboBox>
+
+                        <!-- Cash Fields (only relevant for Cash) -->
+                        <StackPanel>
+                            <StackPanel.Style>
+                                <Style TargetType="StackPanel">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding SelectedPaymentMethod}" Value="{x:Static enums:PaymentMethod.Cash}">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </StackPanel.Style>
+                            <TextBlock Text="Cash Received" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding CashReceived, UpdateSourceTrigger=PropertyChanged}" 
+                                     Background="{DynamicResource SurfaceInput}" Foreground="{DynamicResource TextPrimary}"
+                                     Padding="10,8" BorderThickness="0" FontSize="16" FontWeight="SemiBold"/>
+
+                            <TextBlock Text="Change Due" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,12,0,4"/>
+                            <TextBlock Text="{Binding ChangeDue, StringFormat='Rs. {0:N0}'}" FontSize="20" FontWeight="Bold" Foreground="#10B981"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Actions -->
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="CANCEL" Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0" Margin="0,0,12,0" Command="{Binding CloseCheckoutCommand}"/>
+                        <Button Content="CONFIRM PAYMENT" Background="{DynamicResource BrandPrimary}" Foreground="{DynamicResource TextOnBrand}" FontWeight="Bold" Command="{Binding SubmitPaymentCommand}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
